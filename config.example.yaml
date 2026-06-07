@@ -1,0 +1,39 @@
+defaults:
+  timeout_seconds: 120
+  stream: true
+  include_usage: true
+  temperature: 0
+  max_output_tokens: 256
+  baseline_qps: 5
+  baseline_concurrency: 5
+  baseline_requests: 20
+  context_lengths: [1000, 4000, 16000, 32000]
+  cache_context_tokens: 16000
+  cache_warm_requests: 10
+  load_step_duration_seconds: 120
+  load_step_warmup_seconds: 30
+  max_consecutive_failures: 20
+  slo:
+    min_success_rate: 0.99
+    p95_latency_seconds: 30
+    p95_ttft_seconds: 5
+  load_steps:
+    - qps: 5
+      concurrency: 5
+    - qps: 10
+      concurrency: 10
+    - qps: 20
+      concurrency: 20
+    - qps: 50
+      concurrency: 50
+    - qps: 100
+      concurrency: 100
+
+services:
+  - name: customer-a
+    base_url: https://api.example.com/v1
+    api_key_env: CUSTOMER_A_API_KEY
+    headers: {}
+    models:
+      - name: example-model
+        max_context_tokens: 32768
